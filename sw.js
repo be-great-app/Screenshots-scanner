@@ -1,6 +1,6 @@
 // Network first, cache as fallback: new cards and fixes show up on the next open,
 // and the app still opens offline with what was loaded last time.
-const CACHE = "kartoteka-v1";
+const CACHE = "kartoteka-v2";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
